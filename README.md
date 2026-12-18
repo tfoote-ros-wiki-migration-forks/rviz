@@ -6,7 +6,7 @@
 
 rviz is a 3D visualizer for the Robot Operating System (ROS) framework.
 
-For more information, please see the wiki: http://wiki.ros.org/rviz
+The documentation below was migrated from the [ROS wiki](http://wiki.ros.org/rviz).
 
 Maintainers:
 - Robert Haschke (2019-)
@@ -145,7 +145,7 @@ Obviously you don't need both and should prefer the install:
 
 #### Install from debian repository
 
-Until fuerte: 
+Until fuerte:
 
 ```
 sudo apt-get install ros-fuerte-visualization
@@ -172,31 +172,10 @@ sudo apt-get install ros-noetic-rviz
 
 
 
-```
-{#!wiki comment
-=== Build from source ===
-Download the rviz sources into your ros_workspace or your overlay ([[fuerte/Installation/Overlays|help for fuerte]], [[groovy/Installation/Overlays|help for groovy]]).
-
-First satisfy any system dependencies.
-{{{
-rosdep install rviz
-```
-
-
-
-Now build the visualizer: 
-
-```
-rosmake rviz
-```
-
-
-
-}}}}
 
 ### Startup
 
-You might have to run a line such as 
+You might have to run a line such as
 
 ```
 source /opt/ros/indigo/setup.bash
@@ -204,7 +183,7 @@ roscore &
 ```
 
  Then start
-the visualizer: 
+the visualizer:
 
 ```
 rosrun rviz rviz
@@ -275,30 +254,30 @@ the right of the Add/Remove buttons:
 #### Built-in Display Types
 
   -- --------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ --
-     **Name**                                                                       **Description**                                                                                                                                **Messages Used**                                                                                                                                                                                                        
-     [Axes](#displaytypesaxes)                                Displays a set of Axes                                                                                                                                                                                                                                                                                                                                                  
-     [Effort](#displaytypeseffort)                            Shows the effort being put into each revolute joint of a robot.                                                                                [sensor_msgs/msg/JointStates](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/JointStates.html)                                                                                                                        
-     [Camera](#displaytypescamera)                            Creates a new rendering window from the perspective of a camera, and overlays the image on top of it.                                          [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html), [sensor_msgs/msg/CameraInfo](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/CameraInfo.html)                                   
-     [Grid](#displaytypesgrid)                                Displays a 2D or 3D grid along a plane                                                                                                                                                                                                                                                                                                                                  
-     [Grid Cells](#displaytypesgridcells)                     Draws cells from a grid, usually obstacles from a costmap from the [navigation](https://index.ros.org/p/navigation) stack.                     [nav_msgs/msg/GridCells](https://docs.ros.org/en/rolling/p/nav_msgs/msg/GridCells.html)                                                                                                                                  
-     [Image](#displaytypesimage)                              Creates a new rendering window with an Image. Unlike the Camera display, this display does not use a !CameraInfo. *Version: Diamondback+*      [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html)                                                                                                                                    
-     [InteractiveMarker](#displaytypesinteractivemarker)      Displays 3D objects from one or multiple Interactive Marker servers and allows mouse interaction with them. *Version: Electric+*               [visualization_msgs/msg/InteractiveMarker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/InteractiveMarker.html)                                                                                              
-     [Laser Scan](#displaytypeslaserscan)                     Shows data from a laser scan, with different options for rendering modes, accumulation, etc.                                                   [sensor_msgs/msg/LaserScan](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/LaserScan.html)                                                                                                                            
-     [Map](#displaytypesmap)                                  Displays a map on the ground plane.                                                                                                            [nav_msgs/msg/OccupancyGrid](https://docs.ros.org/en/rolling/p/nav_msgs/msg/OccupancyGrid.html)                                                                                                                          
-     [Markers](#displaytypesmarker)                           Allows programmers to display arbitrary primitive shapes through a topic                                                                       [visualization_msgs/msg/Marker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/Marker.html), [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/MarkerArray.html)   
-     [Path](#displaytypespath)                                Shows a path from the [navigation](https://index.ros.org/p/navigation) stack.                                                                  [nav_msgs/msg/Path](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Path.html)                                                                                                                                            
-     [Point](#displaytypespoint)                              Draws a point as a small sphere.                                                                                                               [geometry_msgs/msg/PointStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PointStamped.html)                                                                                                                  
-     [Pose](#displaytypespose)                                Draws a pose as either an arrow or axes.                                                                                                       [geometry_msgs/msg/PoseStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseStamped.html)                                                                                                                    
-     [Pose Array](#displaytypesposearray)                     Draws a "cloud" of arrows, one for each pose in a pose array                                                                                 [geometry_msgs/msg/PoseArray](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseArray.html)                                                                                                                        
-     [Point Cloud(2)](#displaytypespointcloud)                Shows data from a point cloud, with different options for rendering modes, accumulation, etc.                                                  [sensor_msgs/msg/PointCloud](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud.html), [sensor_msgs/msg/PointCloud2](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html)                       
-     [Polygon](#displaytypespolygon)                          Draws the outline of a polygon as lines.                                                                                                       [geometry_msgs/msg/Polygon](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/Polygon.html)                                                                                                                            
-     [Odometry](#displaytypesodometry)                        Accumulates odometry poses from over time.                                                                                                     [nav_msgs/msg/Odometry](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Odometry.html)                                                                                                                                    
-     [Range](#displaytypesrange)                              Displays cones representing range measurements from sonar or IR range sensors. *Version: Electric+*                                            [sensor_msgs/msg/Range](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Range.html)                                                                                                                                    
-     [RobotModel](#displaytypesrobotmodel)                    Shows a visual representation of a robot in the correct pose (as defined by the current TF transforms).                                                                                                                                                                                                                                                                 
-     [TF](#displaytypestf)                                    Displays the [tf](https://index.ros.org/p/tf) transform hierarchy.                                                                                                                                                                                                                                                                                                      
-     [Wrench](#displaytypeswrench)                            Draws a wrench as arrow (force) and arrow + circle (torque)                                                                                    [geometry_msgs/msg/WrenchStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/WrenchStamped.html)                                                                                                                
-     [Twist](#displaytypestwist)                              Draws a twist as arrow (linear) and arrow + circle (angular)                                                                                   [geometry_msgs/msg/TwistStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/TwistStamped.html)                                                                                                                  
-     [Oculus](https://index.ros.org/p/oculus_rviz_plugins)                          Renders the RViz scene to an Oculus headset                                                                                                                                                                                                                                                                                                                             
+     **Name**                                                                       **Description**                                                                                                                                **Messages Used**
+     [Axes](#displaytypesaxes)                                Displays a set of Axes
+     [Effort](#displaytypeseffort)                            Shows the effort being put into each revolute joint of a robot.                                                                                [sensor_msgs/msg/JointStates](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/JointStates.html)
+     [Camera](#displaytypescamera)                            Creates a new rendering window from the perspective of a camera, and overlays the image on top of it.                                          [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html), [sensor_msgs/msg/CameraInfo](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/CameraInfo.html)
+     [Grid](#displaytypesgrid)                                Displays a 2D or 3D grid along a plane
+     [Grid Cells](#displaytypesgridcells)                     Draws cells from a grid, usually obstacles from a costmap from the [navigation](https://index.ros.org/p/navigation) stack.                     [nav_msgs/msg/GridCells](https://docs.ros.org/en/rolling/p/nav_msgs/msg/GridCells.html)
+     [Image](#displaytypesimage)                              Creates a new rendering window with an Image. Unlike the Camera display, this display does not use a !CameraInfo. *Version: Diamondback+*      [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html)
+     [InteractiveMarker](#displaytypesinteractivemarker)      Displays 3D objects from one or multiple Interactive Marker servers and allows mouse interaction with them. *Version: Electric+*               [visualization_msgs/msg/InteractiveMarker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/InteractiveMarker.html)
+     [Laser Scan](#displaytypeslaserscan)                     Shows data from a laser scan, with different options for rendering modes, accumulation, etc.                                                   [sensor_msgs/msg/LaserScan](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/LaserScan.html)
+     [Map](#displaytypesmap)                                  Displays a map on the ground plane.                                                                                                            [nav_msgs/msg/OccupancyGrid](https://docs.ros.org/en/rolling/p/nav_msgs/msg/OccupancyGrid.html)
+     [Markers](#displaytypesmarker)                           Allows programmers to display arbitrary primitive shapes through a topic                                                                       [visualization_msgs/msg/Marker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/Marker.html), [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/MarkerArray.html)
+     [Path](#displaytypespath)                                Shows a path from the [navigation](https://index.ros.org/p/navigation) stack.                                                                  [nav_msgs/msg/Path](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Path.html)
+     [Point](#displaytypespoint)                              Draws a point as a small sphere.                                                                                                               [geometry_msgs/msg/PointStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PointStamped.html)
+     [Pose](#displaytypespose)                                Draws a pose as either an arrow or axes.                                                                                                       [geometry_msgs/msg/PoseStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseStamped.html)
+     [Pose Array](#displaytypesposearray)                     Draws a "cloud" of arrows, one for each pose in a pose array                                                                                 [geometry_msgs/msg/PoseArray](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseArray.html)
+     [Point Cloud(2)](#displaytypespointcloud)                Shows data from a point cloud, with different options for rendering modes, accumulation, etc.                                                  [sensor_msgs/msg/PointCloud](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud.html), [sensor_msgs/msg/PointCloud2](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html)
+     [Polygon](#displaytypespolygon)                          Draws the outline of a polygon as lines.                                                                                                       [geometry_msgs/msg/Polygon](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/Polygon.html)
+     [Odometry](#displaytypesodometry)                        Accumulates odometry poses from over time.                                                                                                     [nav_msgs/msg/Odometry](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Odometry.html)
+     [Range](#displaytypesrange)                              Displays cones representing range measurements from sonar or IR range sensors. *Version: Electric+*                                            [sensor_msgs/msg/Range](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Range.html)
+     [RobotModel](#displaytypesrobotmodel)                    Shows a visual representation of a robot in the correct pose (as defined by the current TF transforms).
+     [TF](#displaytypestf)                                    Displays the [tf](https://index.ros.org/p/tf) transform hierarchy.
+     [Wrench](#displaytypeswrench)                            Draws a wrench as arrow (force) and arrow + circle (torque)                                                                                    [geometry_msgs/msg/WrenchStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/WrenchStamped.html)
+     [Twist](#displaytypestwist)                              Draws a twist as arrow (linear) and arrow + circle (angular)                                                                                   [geometry_msgs/msg/TwistStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/TwistStamped.html)
+     [Oculus](https://index.ros.org/p/oculus_rviz_plugins)                          Renders the RViz scene to an Oculus headset
   -- --------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ --
 
 <a id="Configs"></a>
@@ -318,9 +297,7 @@ A configuration contains:
 
 
 
-```wiki
-Note: With RViz for Groovy the configuration file format has changed, from `.vcg`/INI to `.rviz`/YAML, probably also the internal config mechanism. Unfortunately "the RViz in Groovy is not backwards compatible" ([[http://answers.ros.org/question/53689/rviz-vcg-vs-rviz-fuerte-vs-groovy/|related question]]). So there is no way of opening or converting old .rviz config files in Groovy's RViz.
-```
+Note: With RViz for Groovy the configuration file format has changed, from `.vcg`/INI to `.rviz`/YAML, probably also the internal config mechanism. Unfortunately "the RViz in Groovy is not backwards compatible" (related question). So there is no way of opening or converting old .rviz config files in Groovy's RViz.
 
 
 
@@ -550,7 +527,7 @@ In most cases it can be closed and you will probably not even notice
 
 Rviz can render in 3D stereo if you have a graphics card, monitor, and
 glasses that support that. You can read how to set this up
-[here](http://wiki.ros.org/rviz/Tutorials/Rviz%20in%20Stereo).
+[here](#rviz-in-stereo).
 
 ### Plugins
 
@@ -616,7 +593,7 @@ Possibel solution in this case:
 - Find a node that is supposed to be running but actually not, by
   following steps. 1. Run the following. Usually
   [robot_state_publisher](https://index.ros.org/p/robot_state_publisher)
-  is supposed to publish `tf`. 
+  is supposed to publish `tf`.
 
 ```
 rostopic echo /tf
@@ -625,14 +602,14 @@ rostopic info /tf
 
  1. Run this,
   then you see it subscribes to `/joint_states`.
-  
+
 
 ```
 rosnode info robot_state_publisher
 ```
 
  Find the node that's supposed to publish the
-  topic: 
+  topic:
 
 ```
 rostopic echo /joint_states
@@ -722,7 +699,7 @@ is not clear which should be used when.
 
 If you have a problem and want to try another "RTT mode", run rviz
 with the environment variable OGRE_RTT_MODE set to either "Copy",
-"PBuffer", or "FBO". For example: 
+"PBuffer", or "FBO". For example:
 
 ```
 export OGRE_RTT_MODE=Copy
@@ -741,7 +718,7 @@ doesn't, please see
 
 
 ```
-terminate called after throwing an instance of 'Ogre::RenderingAPIException' 
+terminate called after throwing an instance of 'Ogre::RenderingAPIException'
   what():  OGRE EXCEPTION(3:RenderingAPIException): Zero sized texture surface on texture NavViewMapTexture0 face 0 mipmap 0. Probably, the GL driver refused to create the texture. in GLTexture::_createSurfaceList at OgreGLTexture.cpp (line 394)
 ```
 
@@ -759,7 +736,7 @@ Ubuntu Intrepid and Jaunty are known to have this issue. There is
 currently no known fix/workaround except upgrading to Ubuntu Karmic or
 downgrading to Ubuntu Hardy.
 
-The callstack for this crash looks similar to: 
+The callstack for this crash looks similar to:
 
 ```
 #0  0x00007febd7378a8b in ?? () from /usr/lib/dri/i915_dri.so
@@ -882,30 +859,30 @@ Thanks!
 ## DisplayTypes
 
   -- --------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ --
-     **Name**                                                                       **Description**                                                                                                                                **Messages Used**                                                                                                                                                                                                        
-     [Axes](#displaytypesaxes)                                Displays a set of Axes                                                                                                                                                                                                                                                                                                                                                  
-     [Effort](#displaytypeseffort)                            Shows the effort being put into each revolute joint of a robot.                                                                                [sensor_msgs/msg/JointStates](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/JointStates.html)                                                                                                                        
-     [Camera](#displaytypescamera)                            Creates a new rendering window from the perspective of a camera, and overlays the image on top of it.                                          [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html), [sensor_msgs/msg/CameraInfo](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/CameraInfo.html)                                   
-     [Grid](#displaytypesgrid)                                Displays a 2D or 3D grid along a plane                                                                                                                                                                                                                                                                                                                                  
-     [Grid Cells](#displaytypesgridcells)                     Draws cells from a grid, usually obstacles from a costmap from the [navigation](https://index.ros.org/p/navigation) stack.                     [nav_msgs/msg/GridCells](https://docs.ros.org/en/rolling/p/nav_msgs/msg/GridCells.html)                                                                                                                                  
-     [Image](#displaytypesimage)                              Creates a new rendering window with an Image. Unlike the Camera display, this display does not use a !CameraInfo. *Version: Diamondback+*      [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html)                                                                                                                                    
-     [InteractiveMarker](#displaytypesinteractivemarker)      Displays 3D objects from one or multiple Interactive Marker servers and allows mouse interaction with them. *Version: Electric+*               [visualization_msgs/msg/InteractiveMarker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/InteractiveMarker.html)                                                                                              
-     [Laser Scan](#displaytypeslaserscan)                     Shows data from a laser scan, with different options for rendering modes, accumulation, etc.                                                   [sensor_msgs/msg/LaserScan](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/LaserScan.html)                                                                                                                            
-     [Map](#displaytypesmap)                                  Displays a map on the ground plane.                                                                                                            [nav_msgs/msg/OccupancyGrid](https://docs.ros.org/en/rolling/p/nav_msgs/msg/OccupancyGrid.html)                                                                                                                          
-     [Markers](#displaytypesmarker)                           Allows programmers to display arbitrary primitive shapes through a topic                                                                       [visualization_msgs/msg/Marker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/Marker.html), [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/MarkerArray.html)   
-     [Path](#displaytypespath)                                Shows a path from the [navigation](https://index.ros.org/p/navigation) stack.                                                                  [nav_msgs/msg/Path](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Path.html)                                                                                                                                            
-     [Point](#displaytypespoint)                              Draws a point as a small sphere.                                                                                                               [geometry_msgs/msg/PointStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PointStamped.html)                                                                                                                  
-     [Pose](#displaytypespose)                                Draws a pose as either an arrow or axes.                                                                                                       [geometry_msgs/msg/PoseStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseStamped.html)                                                                                                                    
-     [Pose Array](#displaytypesposearray)                     Draws a "cloud" of arrows, one for each pose in a pose array                                                                                 [geometry_msgs/msg/PoseArray](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseArray.html)                                                                                                                        
-     [Point Cloud(2)](#displaytypespointcloud)                Shows data from a point cloud, with different options for rendering modes, accumulation, etc.                                                  [sensor_msgs/msg/PointCloud](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud.html), [sensor_msgs/msg/PointCloud2](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html)                       
-     [Polygon](#displaytypespolygon)                          Draws the outline of a polygon as lines.                                                                                                       [geometry_msgs/msg/Polygon](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/Polygon.html)                                                                                                                            
-     [Odometry](#displaytypesodometry)                        Accumulates odometry poses from over time.                                                                                                     [nav_msgs/msg/Odometry](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Odometry.html)                                                                                                                                    
-     [Range](#displaytypesrange)                              Displays cones representing range measurements from sonar or IR range sensors. *Version: Electric+*                                            [sensor_msgs/msg/Range](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Range.html)                                                                                                                                    
-     [RobotModel](#displaytypesrobotmodel)                    Shows a visual representation of a robot in the correct pose (as defined by the current TF transforms).                                                                                                                                                                                                                                                                 
-     [TF](#displaytypestf)                                    Displays the [tf](https://index.ros.org/p/tf) transform hierarchy.                                                                                                                                                                                                                                                                                                      
-     [Wrench](#displaytypeswrench)                            Draws a wrench as arrow (force) and arrow + circle (torque)                                                                                    [geometry_msgs/msg/WrenchStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/WrenchStamped.html)                                                                                                                
-     [Twist](#displaytypestwist)                              Draws a twist as arrow (linear) and arrow + circle (angular)                                                                                   [geometry_msgs/msg/TwistStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/TwistStamped.html)                                                                                                                  
-     [Oculus](https://index.ros.org/p/oculus_rviz_plugins)                          Renders the RViz scene to an Oculus headset                                                                                                                                                                                                                                                                                                                             
+     **Name**                                                                       **Description**                                                                                                                                **Messages Used**
+     [Axes](#displaytypesaxes)                                Displays a set of Axes
+     [Effort](#displaytypeseffort)                            Shows the effort being put into each revolute joint of a robot.                                                                                [sensor_msgs/msg/JointStates](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/JointStates.html)
+     [Camera](#displaytypescamera)                            Creates a new rendering window from the perspective of a camera, and overlays the image on top of it.                                          [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html), [sensor_msgs/msg/CameraInfo](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/CameraInfo.html)
+     [Grid](#displaytypesgrid)                                Displays a 2D or 3D grid along a plane
+     [Grid Cells](#displaytypesgridcells)                     Draws cells from a grid, usually obstacles from a costmap from the [navigation](https://index.ros.org/p/navigation) stack.                     [nav_msgs/msg/GridCells](https://docs.ros.org/en/rolling/p/nav_msgs/msg/GridCells.html)
+     [Image](#displaytypesimage)                              Creates a new rendering window with an Image. Unlike the Camera display, this display does not use a !CameraInfo. *Version: Diamondback+*      [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html)
+     [InteractiveMarker](#displaytypesinteractivemarker)      Displays 3D objects from one or multiple Interactive Marker servers and allows mouse interaction with them. *Version: Electric+*               [visualization_msgs/msg/InteractiveMarker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/InteractiveMarker.html)
+     [Laser Scan](#displaytypeslaserscan)                     Shows data from a laser scan, with different options for rendering modes, accumulation, etc.                                                   [sensor_msgs/msg/LaserScan](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/LaserScan.html)
+     [Map](#displaytypesmap)                                  Displays a map on the ground plane.                                                                                                            [nav_msgs/msg/OccupancyGrid](https://docs.ros.org/en/rolling/p/nav_msgs/msg/OccupancyGrid.html)
+     [Markers](#displaytypesmarker)                           Allows programmers to display arbitrary primitive shapes through a topic                                                                       [visualization_msgs/msg/Marker](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/Marker.html), [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/MarkerArray.html)
+     [Path](#displaytypespath)                                Shows a path from the [navigation](https://index.ros.org/p/navigation) stack.                                                                  [nav_msgs/msg/Path](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Path.html)
+     [Point](#displaytypespoint)                              Draws a point as a small sphere.                                                                                                               [geometry_msgs/msg/PointStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PointStamped.html)
+     [Pose](#displaytypespose)                                Draws a pose as either an arrow or axes.                                                                                                       [geometry_msgs/msg/PoseStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseStamped.html)
+     [Pose Array](#displaytypesposearray)                     Draws a "cloud" of arrows, one for each pose in a pose array                                                                                 [geometry_msgs/msg/PoseArray](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PoseArray.html)
+     [Point Cloud(2)](#displaytypespointcloud)                Shows data from a point cloud, with different options for rendering modes, accumulation, etc.                                                  [sensor_msgs/msg/PointCloud](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud.html), [sensor_msgs/msg/PointCloud2](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html)
+     [Polygon](#displaytypespolygon)                          Draws the outline of a polygon as lines.                                                                                                       [geometry_msgs/msg/Polygon](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/Polygon.html)
+     [Odometry](#displaytypesodometry)                        Accumulates odometry poses from over time.                                                                                                     [nav_msgs/msg/Odometry](https://docs.ros.org/en/rolling/p/nav_msgs/msg/Odometry.html)
+     [Range](#displaytypesrange)                              Displays cones representing range measurements from sonar or IR range sensors. *Version: Electric+*                                            [sensor_msgs/msg/Range](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Range.html)
+     [RobotModel](#displaytypesrobotmodel)                    Shows a visual representation of a robot in the correct pose (as defined by the current TF transforms).
+     [TF](#displaytypestf)                                    Displays the [tf](https://index.ros.org/p/tf) transform hierarchy.
+     [Wrench](#displaytypeswrench)                            Draws a wrench as arrow (force) and arrow + circle (torque)                                                                                    [geometry_msgs/msg/WrenchStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/WrenchStamped.html)
+     [Twist](#displaytypestwist)                              Draws a twist as arrow (linear) and arrow + circle (angular)                                                                                   [geometry_msgs/msg/TwistStamped](https://docs.ros.org/en/rolling/p/geometry_msgs/msg/TwistStamped.html)
+     [Oculus](https://index.ros.org/p/oculus_rviz_plugins)                          Renders the RViz scene to an Oculus headset
   -- --------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ --
 
 ## Markers: Sending Basic Shapes (C++)
@@ -946,20 +923,10 @@ Before getting started, let's create a package called
 
 
 ```
-{#!wiki buildsystem catkin
-{{{
 catkin_create_pkg using_markers roscpp visualization_msgs
 ```
 
- }}}} 
 
-```
-{#!wiki buildsystem rosbuild
-{{{
-roscreate-pkg using_markers roscpp visualization_msgs
-```
-
- }}}}
 
 ### Sending Markers
 
@@ -1096,27 +1063,19 @@ and add:
 
 
 
-```
-{#!wiki buildsystem rosbuild
-{{{
-rosbuild_add_executable(basic_shapes src/basic_shapes.cpp)
-```
-
- }}}} 
 
 ```
-{#!wiki buildsystem catkin
-{{{
 add_executable(basic_shapes src/basic_shapes.cpp)
 target_link_libraries(basic_shapes ${catkin_LIBRARIES})
 ```
 
- }}}} to the
+
+to the
 bottom.
 
 #### The Code Explained
 
-Ok, let's break down the code piece by piece: 
+Ok, let's break down the code piece by piece:
 
 ```cpp
 #include <ros/ros.h>
@@ -1337,21 +1296,11 @@ You should be able to build the code with:
 
 
 ```
-{#!wiki buildsystem catkin
-{{{
 $ cd %TOP_DIR_YOUR_CATKIN_WORKSPACE%
 $ catkin_make
 ```
 
- }}}} 
 
-```
-{#!wiki buildsystem rosbuild
-{{{
-rosmake using_markers
-```
-
- }}}}
 
 #### Running the Code
 
@@ -1390,9 +1339,7 @@ the [User's Guide](#userguide) to get you started.
 
 
 
-```wiki
-The first thing to do, because we don't have any [[tf]] transforms setup, is to set the [[rviz/UserGuide#Frames|Fixed Frames]] to the frame we set the marker to above, `/my_frame`. In order to do so, set the Fixed Frame field to "/my_frame".
-```
+The first thing to do, because we don't have any tf transforms setup, is to set the Fixed Frames to the frame we set the marker to above, `/my_frame`. In order to do so, set the Fixed Frame field to "/my_frame".
 
 
 
@@ -1698,35 +1645,21 @@ add to the bottom:
 
 
 
-```
-{#!wiki buildsystem rosbuild
-{{{
-rosbuild_add_executable(points_and_lines src/points_and_lines.cpp)
-```
-
- Then, 
-
-```
-$ rosmake using_markers
-```
-
- }}}}
 
 
 ```
-{#!wiki buildsystem catkin
-{{{
 add_executable(points_and_lines src/points_and_lines.cpp)
 target_link_libraries(points_and_lines ${catkin_LIBRARIES})
 ```
 
- Then, 
+ Then,
 
 ```
 $ catkin_make
 ```
 
- }}}} Then,
+
+Then,
 
 
 
@@ -2881,9 +2814,7 @@ void processFeedback( const visualization_msgs::InteractiveMarkerFeedbackConstPt
 
 
 
-```wiki
 This tutorial can be found here: http://docs.ros.org/noetic/api/rviz_plugin_tutorials/html/display_plugin_tutorial.html
-```
 
 ## Plugins: New Dockable Panel
 
@@ -2895,9 +2826,7 @@ This tutorial can be found here: http://docs.ros.org/noetic/api/rviz_plugin_tuto
 
 
 
-```wiki
 This tutorial has not been ported to Noetic.
-```
 
 ## Plugins: New Tool Type
 
@@ -3022,7 +2951,7 @@ Search the web for
 
 ##### Set resolution, refresh rate, and stereo mode
 
-Run 
+Run
 
 ```
 nvidia-settings
@@ -3040,7 +2969,7 @@ button "Save to X Configuration File" and follow the prompts to save
 the file as /tmp/xorg.conf
 
 Now you have to add the stereo setting. Open a terminal and run these
-commands: 
+commands:
 
 ```
 cd /tmp
@@ -3060,7 +2989,7 @@ sudo cp /etc/X11/xorg.conf /etc/X11/xorg.conf.original-no-stereo
  Now restart X by logging out and logging back
 in.
 
-To verify that stereo is enabled run 
+To verify that stereo is enabled run
 
 ```
 nvidia-settings
@@ -3095,7 +3024,7 @@ If you have multiple monitors, drag the gears window to the monitor with
 stereo support. You should see a double image. Put on your 3D Glasses.
 You should see the image in stereo. To see it better resize the window
 (make it bigger) and use the arrow keys to rotate the gears around. If
-it looks funny try running 
+it looks funny try running
 
 ```
 nvidia-settings
@@ -3121,7 +3050,7 @@ build Rviz and a custom version of Ogre from source.
 
 Do not bother with this until you have confirmed that your graphics card
 and monitor work in stereo (see
-[Testing stereo hardware](http://wiki.ros.org/rviz/Tutorials/Rviz%20in%20Stereo#Testing_stereo_hardware)).
+[Testing stereo hardware](#testing-stereo-hardware)).
 Rviz will not render in stereo if **glxgears -stereo** does not render
 in stereo.
 
@@ -3159,7 +3088,7 @@ cd $HOME
 
 First create a workspace to build Rviz. (If you already have a workspace
 you can use the existing one instead of creating a new
-"my-rviz-workspace" workspace.) 
+"my-rviz-workspace" workspace.)
 
 ```
 cd $HOME
@@ -3172,7 +3101,7 @@ cd $HOME
 
 
 
-Run your new rviz compiled binary manually: 
+Run your new rviz compiled binary manually:
 
 ```
 roscore & ./devel/lib/rviz/rviz
@@ -3259,10 +3188,10 @@ target frame.
 red - x green - y blue -z
 
   -- ---------- -- ------------------------------------ -- ------------------ -- ------------- --
-                   **Properties**                                                              
-     **Name**      **Description**                         **Valid Values**      **Default**   
-     Length        The length of each axis, in meters      0.0001+               1             
-     Radius        The radius of each axis, in meters      0.0001+               0.1           
+                   **Properties**
+     **Name**      **Description**                         **Valid Values**      **Default**
+     Length        The length of each axis, in meters      0.0001+               1
+     Radius        The radius of each axis, in meters      0.0001+               0.1
   -- ---------- -- ------------------------------------ -- ------------------ -- ------------- --
 
 ## DisplayTypes/Effort
@@ -3274,12 +3203,12 @@ The **Effort** display shows a
 message as circled arrows around each revolute joint in the robot.
 
   -- ------------------- -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ------------------- --
-                            **Properties**                                                                                                                                                                                                                                                              
-     **Name**               **Description**                                                                                                                                                                                       **Valid Values**                                  **Default**         
-     Topic                  The topic to subscribe to                                                                                                                                                                             Any valid [Graph Resource Name](Names#Graph)      Empty String        
-     Alpha                  How opaque to draw the arrows.                                                                                                                                                                        \[0-1\]                                           1                   
-     Width                  The width of the arrow, in meters                                                                                                                                                                     0.0001+                                           1                   
-     Robot Description      The [parameter](Parameter Server) to retrieve the [urdf](https://index.ros.org/p/urdf) from. Uses `searchParam()` to search up the [parameter](Parameter Server) tree for the value specified.      Any valid [Graph Resource Name](Names#Graph)      robot_description   
+                            **Properties**
+     **Name**               **Description**                                                                                                                                                                                       **Valid Values**                                  **Default**
+     Topic                  The topic to subscribe to                                                                                                                                                                             Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Alpha                  How opaque to draw the arrows.                                                                                                                                                                        \[0-1\]                                           1
+     Width                  The width of the arrow, in meters                                                                                                                                                                     0.0001+                                           1
+     Robot Description      The [parameter](Parameter Server) to retrieve the [urdf](https://index.ros.org/p/urdf) from. Uses `searchParam()` to search up the [parameter](Parameter Server) tree for the value specified.      Any valid [Graph Resource Name](Names#Graph)      robot_description
   -- ------------------- -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ------------------- --
 
 ## DisplayTypes/Camera
@@ -3307,10 +3236,10 @@ x-right frame, rather than the normal x-forward y-left robot frame.
 [Youtube](https://www.youtube.com/watch?v=0paK3dnKamY)
 
   -- ------------- -- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                      <style="text-align:center">**Properties**                                                                                                                                                                                                                                                                                                                      
-     **Name**         **Description**                                                                                                                                                                                                                                                                                   **Valid Values**                                  **Default**    
-     Alpha            The amount of transparency to apply to the image overlay                                                                                                                                                                                                                                          \[0-1\]                                           1              
-     Image Topic      The [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html) topic to subscribe to. The display will automatically generate the [sensor_msgs/msg/CameraInfo](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/CameraInfo.html) topic based on the image topic.      Any valid [Graph Resource Name](Names#Graph)      Empty String   
+                      <style="text-align:center">**Properties**
+     **Name**         **Description**                                                                                                                                                                                                                                                                                   **Valid Values**                                  **Default**
+     Alpha            The amount of transparency to apply to the image overlay                                                                                                                                                                                                                                          \[0-1\]                                           1
+     Image Topic      The [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html) topic to subscribe to. The display will automatically generate the [sensor_msgs/msg/CameraInfo](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/CameraInfo.html) topic based on the image topic.      Any valid [Graph Resource Name](Names#Graph)      Empty String
   -- ------------- -- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ### Supported Image Encodings
@@ -3330,16 +3259,16 @@ the target frame.
 [Youtube](https://www.youtube.com/watch?v=ZPPnE9n_Srs)
 
   -- ------------------- -- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ----------------------------------- -- ----------------- --
-                            **Properties**                                                                                                                                                                                                                                                                                 
-     **Name**               **Description**                                                                                                                                                                                                                       **Valid Values**                       **Default**       
-     Plane Cell Count       The number of cells to draw in the plane of the grid                                                                                                                                                                                  1+                                     10                
-     Normal Cell Count      The number of cells to draw along the normal of the grid. Setting this to anything but 0 makes the grid 3D                                                                                                                            0+                                     0                 
-     Cell Size              The length, in meters, of the side of each cell                                                                                                                                                                                       0.0001+                                1                 
-     Line Style             The rendering operation to use to draw the lines. *Lines* are the same width no matter how far away they are. *Billboards* have real-world width, so they get larger/smaller depending on how far away they are from the camera.      Lines, Billboards                      Lines             
-     Line Width             The width of the lines, in meters. Only applicable if **Line Style** is set to *Billboards*                                                                                                                                           0.0001+                                0.03              
-     Color                  The color of the lines                                                                                                                                                                                                                (\[0-255\], \[0-255\], \[0-255\])      (127, 127, 127)   
-     Alpha                  The amount of transparency to apply to the lines                                                                                                                                                                                      \[0-1\]                                0.5               
-     Plane                  The plane to draw the grid along                                                                                                                                                                                                      XY, XZ, YZ                             XY                
+                            **Properties**
+     **Name**               **Description**                                                                                                                                                                                                                       **Valid Values**                       **Default**
+     Plane Cell Count       The number of cells to draw in the plane of the grid                                                                                                                                                                                  1+                                     10
+     Normal Cell Count      The number of cells to draw along the normal of the grid. Setting this to anything but 0 makes the grid 3D                                                                                                                            0+                                     0
+     Cell Size              The length, in meters, of the side of each cell                                                                                                                                                                                       0.0001+                                1
+     Line Style             The rendering operation to use to draw the lines. *Lines* are the same width no matter how far away they are. *Billboards* have real-world width, so they get larger/smaller depending on how far away they are from the camera.      Lines, Billboards                      Lines
+     Line Width             The width of the lines, in meters. Only applicable if **Line Style** is set to *Billboards*                                                                                                                                           0.0001+                                0.03
+     Color                  The color of the lines                                                                                                                                                                                                                (\[0-255\], \[0-255\], \[0-255\])      (127, 127, 127)
+     Alpha                  The amount of transparency to apply to the lines                                                                                                                                                                                      \[0-1\]                                0.5
+     Plane                  The plane to draw the grid along                                                                                                                                                                                                      XY, XZ, YZ                             XY
   -- ------------------- -- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ----------------------------------- -- ----------------- --
 
 ## DisplayTypes/GridCells
@@ -3353,11 +3282,11 @@ upwards-facing billboards.
 [Youtube](https://www.youtube.com/watch?v=4HHCBtUHKfQ)
 
   -- ---------- -- -------------------------------------------------- -- ---------------------------------------- -- -------------- --
-                   **Properties**                                                                                                   
-     **Name**      **Description**                                       **Valid Values**                            **Default**    
-     Color         The color of the cells                                (\[0-255\], \[0-255\], \[0-255\])           (25, 255, 0)   
-     Alpha         The amount of transparency to apply to the cells      \[0-1\]                                     1              
-     Topic         The topic to subscribe to                             Any valid [Graph Resource Name](Names)      Empty String   
+                   **Properties**
+     **Name**      **Description**                                       **Valid Values**                            **Default**
+     Color         The color of the cells                                (\[0-255\], \[0-255\], \[0-255\])           (25, 255, 0)
+     Alpha         The amount of transparency to apply to the cells      \[0-1\]                                     1
+     Topic         The topic to subscribe to                             Any valid [Graph Resource Name](Names)      Empty String
   -- ---------- -- -------------------------------------------------- -- ---------------------------------------- -- -------------- --
 
 ## DisplayTypes/Image
@@ -3365,10 +3294,10 @@ upwards-facing billboards.
 The **Image** display creates a new rendering window with an image.
 
   -- ------------- -- ------------------------------------------------------------------------------------------------------------------ -- ---------------------------------------------- -- -------------- --
-                      **Properties**                                                                                                                                                                         
-     **Name**         **Description**                                                                                                       **Valid Values**                                  **Default**    
-     Alpha            The amount of transparency to apply to the image overlay                                                              \[0-1\]                                           1              
-     Image Topic      The [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html) topic to subscribe to.      Any valid [Graph Resource Name](Names#Graph)      Empty String   
+                      **Properties**
+     **Name**         **Description**                                                                                                       **Valid Values**                                  **Default**
+     Alpha            The amount of transparency to apply to the image overlay                                                              \[0-1\]                                           1
+     Image Topic      The [sensor_msgs/msg/Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html) topic to subscribe to.      Any valid [Graph Resource Name](Names#Graph)      Empty String
   -- ------------- -- ------------------------------------------------------------------------------------------------------------------ -- ---------------------------------------------- -- -------------- --
 
 ### Supported Image Encodings
@@ -3403,20 +3332,20 @@ message.
 [Youtube](https://www.youtube.com/watch?v=HoWaMyeowRg)
 
   -- ------------------------------ -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- -------------------------------------------------- -- -------------------------------------------------------------- --
-                                       **Properties**                                                                                                                                                                                                                                                                                                                                                                         
-     **Name**                          **Description**                                                                                                                                                                                                                                                   **Valid Values**                                      **Default**                                                    
-     Selectable                        Whether or not this cloud is selectable using the selection tool.                                                                                                                                                                                                 True, False                                           True                                                           
-     Style                             The rendering style to use when drawing the points, listed in order of computational expense. There are currently 4 rendering styles, [which are explained in the Rendering Styles section](#renderingstyles)          Points, Billboards, Billboard Spheres, Boxes          Billboards                                                     
-     Channel                           Which channel(s) to use to color the points. This dropdown is dynamically populated based on the channels in the last cloud received. The individual channels are [explained in the Channels section](#channels).      Intensity, Color (RGB), Normal Sphere, Curvature      First option which has a corresponding channel in the cloud.   
-     Alpha                             The amount of transparency to apply to the points. Note that this does not work perfectly, and you may see some rendering strangeness if this is set to anything but 1                                                                                            \[0-1\]                                               1                                                              
-     Min Color                         For intensity channels, the color to assign to the minimum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (0, 0, 0)                                                      
-     Min Color                         For intensity channels, the color to assign to the maximum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (255, 255, 255)                                                
-     Billboard Size                    The size, in meters, to display the billboards (or boxes). This setting does not affect the *Points* rendering style                                                                                                                                              0.0001+                                               0.01                                                           
-     Autocompute Intensity Bounds      Whether or not to auto-compute the "Min Intensity" and "Max Intensity" properties                                                                                                                                                                             True, False                                           True                                                           
-     Min Intensity                     The minimum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[-inf, < Max Intensity\]\]                          0                                                              
-     Max Intensity                     The maximum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[> Min Intensity, inf\]\]                           4096                                                           
-     Decay Time                        The amount of time to keep a cloud/scan around before removing it. A value of 0 means to only display the most recent data.                                                                                                                                       0+                                                    0                                                              
-     Topic                             The topic to subscribe to                                                                                                                                                                                                                                         Any valid [Graph Resource Name](Names#Graph)          Empty String                                                   
+                                       **Properties**
+     **Name**                          **Description**                                                                                                                                                                                                                                                   **Valid Values**                                      **Default**
+     Selectable                        Whether or not this cloud is selectable using the selection tool.                                                                                                                                                                                                 True, False                                           True
+     Style                             The rendering style to use when drawing the points, listed in order of computational expense. There are currently 4 rendering styles, [which are explained in the Rendering Styles section](#renderingstyles)          Points, Billboards, Billboard Spheres, Boxes          Billboards
+     Channel                           Which channel(s) to use to color the points. This dropdown is dynamically populated based on the channels in the last cloud received. The individual channels are [explained in the Channels section](#channels).      Intensity, Color (RGB), Normal Sphere, Curvature      First option which has a corresponding channel in the cloud.
+     Alpha                             The amount of transparency to apply to the points. Note that this does not work perfectly, and you may see some rendering strangeness if this is set to anything but 1                                                                                            \[0-1\]                                               1
+     Min Color                         For intensity channels, the color to assign to the minimum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (0, 0, 0)
+     Min Color                         For intensity channels, the color to assign to the maximum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (255, 255, 255)
+     Billboard Size                    The size, in meters, to display the billboards (or boxes). This setting does not affect the *Points* rendering style                                                                                                                                              0.0001+                                               0.01
+     Autocompute Intensity Bounds      Whether or not to auto-compute the "Min Intensity" and "Max Intensity" properties                                                                                                                                                                             True, False                                           True
+     Min Intensity                     The minimum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[-inf, < Max Intensity\]\]                          0
+     Max Intensity                     The maximum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[> Min Intensity, inf\]\]                           4096
+     Decay Time                        The amount of time to keep a cloud/scan around before removing it. A value of 0 means to only display the most recent data.                                                                                                                                       0+                                                    0
+     Topic                             The topic to subscribe to                                                                                                                                                                                                                                         Any valid [Graph Resource Name](Names#Graph)          Empty String
   -- ------------------------------ -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- -------------------------------------------------- -- -------------------------------------------------------------- --
 
 <a id="renderingstyles"></a>
@@ -3424,10 +3353,10 @@ message.
 ### Rendering Styles
 
   -- ------------------- -- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------ --
-     Points                 Points are a fixed size on-screen, currently 3 pixels by 3 pixels. This means you can often see more definition from far away, but as you get closer the density decreases.      ![Points](doc/Points.png)                        
-     Billboards             Billboards are camera-facing quads, that have real-world size.                                                                                                                   ![Billboards](doc/Billboards.png)                
-     Billboard Spheres      Similar to *Billboards*, but rendered such that they look like spheres, and provide some contrast so you can tell individual points apart if they are overlapping.               ![Billboard Spheres](doc/BillboardSpheres.png)   
-     Boxes                  Cubes in the world.                                                                                                                                                              ![Boxes](doc/Boxes.png)                          
+     Points                 Points are a fixed size on-screen, currently 3 pixels by 3 pixels. This means you can often see more definition from far away, but as you get closer the density decreases.      ![Points](doc/Points.png)
+     Billboards             Billboards are camera-facing quads, that have real-world size.                                                                                                                   ![Billboards](doc/Billboards.png)
+     Billboard Spheres      Similar to *Billboards*, but rendered such that they look like spheres, and provide some contrast so you can tell individual points apart if they are overlapping.               ![Billboard Spheres](doc/BillboardSpheres.png)
+     Boxes                  Cubes in the world.                                                                                                                                                              ![Boxes](doc/Boxes.png)
   -- ------------------- -- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------ --
 
 <a id="channels"></a>
@@ -3453,16 +3382,16 @@ The intensity channel uses 4 values to compute the final color of the
 point:
 
   -- --------------- -- ------- --
-     Min Intensity      min_i   
-     Max Intensity      max_i   
-     Min Color          min_c   
-     Max Color          max_c   
+     Min Intensity      min_i
+     Max Intensity      max_i
+     Min Color          min_c
+     Max Color          max_c
   -- --------------- -- ------- --
 
 For each point:
 
 - To compute the color value, we first compute a normalized intensity
-  value based on `min_i` and `max_i`: 
+  value based on `min_i` and `max_i`:
 
 ```
 norm_i = (i - min_i) / (max_i - min_i)
@@ -3470,7 +3399,7 @@ norm_i = (i - min_i) / (max_i - min_i)
 
 
 - Then to compute the color from that normalized intensity:
-  
+
 
 ```
 final_c = (norm_i * max_c) + ((1 - norm_i) * min_c)
@@ -3527,11 +3456,11 @@ and anything else is gray (unknown).
 [Youtube](https://www.youtube.com/watch?v=BvvYUYD11qA)
 
   -- ------------------- -- ---------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                            **Properties**                                                                                                                                                     
-     **Name**               **Description**                                                                                   **Valid Values**                                  **Default**    
-     Topic                  The topic to subscribe to                                                                         Any valid [Graph Resource Name](Names#Graph)      Empty String   
-     Alpha                  The amount of transparency to apply to the map                                                    \[0-1\]                                           1              
-     Request Frequency      How often to re-request the map, in seconds. A value of 0 means to never re-request the map.      0+                                                0              
+                            **Properties**
+     **Name**               **Description**                                                                                   **Valid Values**                                  **Default**
+     Topic                  The topic to subscribe to                                                                         Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Alpha                  The amount of transparency to apply to the map                                                    \[0-1\]                                           1
+     Request Frequency      How often to re-request the map, in seconds. A value of 0 means to never re-request the map.      0+                                                0
   -- ------------------- -- ---------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ## DisplayTypes/Marker
@@ -3552,9 +3481,9 @@ tutorial begins a series of tutorials on sending markers.
 [Youtube](https://www.youtube.com/watch?v=PqECn68KGFU)
 
   -- ---------- -- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -- ---------------------------------------------- -- ---------------------- --
-                   <style="text-align:center">**Properties**                                                                                                                                                                                                                                                              
-     **Name**      **Description**                                                                                                                                                                                                                   **Valid Values**                                  **Default**            
-     Topic         The topic to subscribe to. Will automatically also subscribe to `<topic>_array`, assuming it is a [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/MarkerArray.html) topic      Any valid [Graph Resource Name](Names#Graph)      visualization_marker   
+                   <style="text-align:center">**Properties**
+     **Name**      **Description**                                                                                                                                                                                                                   **Valid Values**                                  **Default**
+     Topic         The topic to subscribe to. Will automatically also subscribe to `<topic>_array`, assuming it is a [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/rolling/p/visualization_msgs/msg/MarkerArray.html) topic      Any valid [Graph Resource Name](Names#Graph)      visualization_marker
   -- ---------- -- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -- ---------------------------------------------- -- ---------------------- --
 
 ### The Marker Message
@@ -3909,11 +3838,11 @@ as a line strip.
 [Youtube](https://www.youtube.com/watch?v=rreGhJrl1TI)
 
   -- ---------- -- ------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                   **Properties**                                                                                                        
-     **Name**      **Description**                                      **Valid Values**                                  **Default**    
-     Color         The color of the line                                (\[0-255\], \[0-255\], \[0-255\])                 (25, 255, 0)   
-     Alpha         The amount of transparency to apply to the line      \[0-1\]                                           1              
-     Topic         The topic to subscribe to                            Any valid [Graph Resource Name](Names#Graph)      Empty String   
+                   **Properties**
+     **Name**      **Description**                                      **Valid Values**                                  **Default**
+     Color         The color of the line                                (\[0-255\], \[0-255\], \[0-255\])                 (25, 255, 0)
+     Alpha         The amount of transparency to apply to the line      \[0-1\]                                           1
+     Topic         The topic to subscribe to                            Any valid [Graph Resource Name](Names#Graph)      Empty String
   -- ---------- -- ------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ## DisplayTypes/Point
@@ -3925,12 +3854,12 @@ The **Point** display shows a
 message as a sphere.
 
   -- ---------- -- --------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                   **Properties**                                                                                                          
-     **Name**      **Description**                                        **Valid Values**                                  **Default**    
-     Topic         The topic to subscribe to                              Any valid [Graph Resource Name](Names#Graph)      Empty String   
-     Color         The color of the arrow                                 (\[0-255\], \[0-255\], \[0-255\])                 (255, 25, 0)   
-     Alpha         The amount of transparency to apply to the sphere      \[0-1\]                                           1              
-     Radius        The radius of the spere, in meters                     0.0001+                                           0.1            
+                   **Properties**
+     **Name**      **Description**                                        **Valid Values**                                  **Default**
+     Topic         The topic to subscribe to                              Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Color         The color of the arrow                                 (\[0-255\], \[0-255\], \[0-255\])                 (255, 25, 0)
+     Alpha         The amount of transparency to apply to the sphere      \[0-1\]                                           1
+     Radius        The radius of the spere, in meters                     0.0001+                                           0.1
   -- ---------- -- --------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ## DisplayTypes/Pose
@@ -3944,20 +3873,20 @@ message as either an arrow or a set of axes.
 [Youtube](https://www.youtube.com/watch?v=3AwcxbbYrso)
 
   -- -------------- -- -------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                       **Properties**                                                                                                         
-     **Name**          **Description**                                       **Valid Values**                                  **Default**    
-     Topic             The topic to subscribe to                             Any valid [Graph Resource Name](Names#Graph)      Empty String   
-     Shape             The shape to use to show the pose.                    Arrow, Axes                                       Arrow          
-                       **Arrow Properties**                                                                                                   
-     Color             The color of the arrow                                (\[0-255\], \[0-255\], \[0-255\])                 (255, 25, 0)   
-     Alpha             The amount of transparency to apply to the arrow      \[0-1\]                                           1              
-     Shaft Length      The length of the arrow shaft, in meters              0.0001+                                           1              
-     Shaft Radius      The radius of the arrow shaft, in meters              0.0001+                                           0.1            
-     Head Length       The length of the arrow head, in meters               0.0001+                                           1              
-     Head Radius       The radius of the arrow head, in meters               0.0001+                                           0.1            
-                       **Axes Properties**                                                                                                    
-     Axes Length       The length of each axis, in meters                    0.0001+                                           1              
-     Axes Radius       The radius of each axis, in meters                    0.0001+                                           1              
+                       **Properties**
+     **Name**          **Description**                                       **Valid Values**                                  **Default**
+     Topic             The topic to subscribe to                             Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Shape             The shape to use to show the pose.                    Arrow, Axes                                       Arrow
+                       **Arrow Properties**
+     Color             The color of the arrow                                (\[0-255\], \[0-255\], \[0-255\])                 (255, 25, 0)
+     Alpha             The amount of transparency to apply to the arrow      \[0-1\]                                           1
+     Shaft Length      The length of the arrow shaft, in meters              0.0001+                                           1
+     Shaft Radius      The radius of the arrow shaft, in meters              0.0001+                                           0.1
+     Head Length       The length of the arrow head, in meters               0.0001+                                           1
+     Head Radius       The radius of the arrow head, in meters               0.0001+                                           0.1
+                       **Axes Properties**
+     Axes Length       The length of each axis, in meters                    0.0001+                                           1
+     Axes Radius       The radius of each axis, in meters                    0.0001+                                           1
   -- -------------- -- -------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ## DisplayTypes/PoseArray
@@ -3971,10 +3900,10 @@ message, as a collection of either 2D or 3D arrows, or coordinate axes.
 [Youtube](https://www.youtube.com/watch?v=rO5cUkAXDlA)
 
   -- ---------- -- ------------------------------------------------------ -- ---------------------------------------------- -- -------------- --
-                   <style="text-align:center">**Common Properties**                                                                       
-     **Name**      **Description**                                           **Valid Values**                                  **Default**    
-     Shape         The shape of the poses                                    Arrow (Flat), Arrow (3D), Axes                    Arrow (Flat)   
-     Topic         The topic to subscribe to                                 Any valid [Graph Resource Name](Names#Graph)      Empty String   
+                   <style="text-align:center">**Common Properties**
+     **Name**      **Description**                                           **Valid Values**                                  **Default**
+     Shape         The shape of the poses                                    Arrow (Flat), Arrow (3D), Axes                    Arrow (Flat)
+     Topic         The topic to subscribe to                                 Any valid [Graph Resource Name](Names#Graph)      Empty String
   -- ---------- -- ------------------------------------------------------ -- ---------------------------------------------- -- -------------- --
 
 ### Arrow (Flat)
@@ -3983,11 +3912,11 @@ The arrows will point in the X direction of each Pose. And the face of
 the arrow will be orthogonal to the Z axis.
 
   -- -------------- -- ----------------------------------------------- -- ----------------------------------- -- -------------- --
-                       <style="text-align:center">**Properties**                                                            
-     **Name**          **Description**                                    **Valid Values**                       **Default**    
-     Color             The color of the arrows                            (\[0-255\], \[0-255\], \[0-255\])      (255, 25, 0)   
-     Alpha             The transparency of the arrows                     \[0-1\]                                1              
-     Arrow Length      The length of the arrows                                                                  0.3            
+                       <style="text-align:center">**Properties**
+     **Name**          **Description**                                    **Valid Values**                       **Default**
+     Color             The color of the arrows                            (\[0-255\], \[0-255\], \[0-255\])      (255, 25, 0)
+     Alpha             The transparency of the arrows                     \[0-1\]                                1
+     Arrow Length      The length of the arrows                                                                  0.3
   -- -------------- -- ----------------------------------------------- -- ----------------------------------- -- -------------- --
 
 ### Arrow (3D)
@@ -3999,14 +3928,14 @@ The arrows will point in the X direction of each Pose.
 ![PoseArray with 3D arrows](doc/pose_array_arrows.png)
 
   -- -------------- -- ----------------------------------------------- -- ----------------------------------- -- -------------- --
-                       <style="text-align:center">**Properties**                                                            
-     **Name**          **Description**                                    **Valid Values**                       **Default**    
-     Color             The color of the arrows                            (\[0-255\], \[0-255\], \[0-255\])      (255, 25, 0)   
-     Alpha             The transparency of the arrows                     \[0-1\]                                1              
-     Head Radius       The radius of the base of the arrow head                                                  0.03           
-     Head Length       The length of the arrow head                                                              0.07           
-     Shaft Radius      The radius of the arrow shaft                                                             0.01           
-     Shaft Length      The length of the arrow shaft                                                             0.23           
+                       <style="text-align:center">**Properties**
+     **Name**          **Description**                                    **Valid Values**                       **Default**
+     Color             The color of the arrows                            (\[0-255\], \[0-255\], \[0-255\])      (255, 25, 0)
+     Alpha             The transparency of the arrows                     \[0-1\]                                1
+     Head Radius       The radius of the base of the arrow head                                                  0.03
+     Head Length       The length of the arrow head                                                              0.07
+     Shaft Radius      The radius of the arrow shaft                                                             0.01
+     Shaft Length      The length of the arrow shaft                                                             0.23
   -- -------------- -- ----------------------------------------------- -- ----------------------------------- -- -------------- --
 
 ### Axes
@@ -4016,10 +3945,10 @@ Representation of the poses as coordinate axes.
 ![PoseArray with coordinate axes](doc/pose_array_axes.png)
 
   -- ------------- -- ----------------------------------------------- -- ------------------ -- ------------- --
-                      <style="text-align:center">**Properties**                                          
-     **Name**         **Description**                                    **Valid Values**      **Default**   
-     Axes Radius      The radius of an axis leg                                                0.01          
-     Axes Length      The length of an axis leg                                                0.3           
+                      <style="text-align:center">**Properties**
+     **Name**         **Description**                                    **Valid Values**      **Default**
+     Axes Radius      The radius of an axis leg                                                0.01
+     Axes Length      The length of an axis leg                                                0.3
   -- ------------- -- ----------------------------------------------- -- ------------------ -- ------------- --
 
 ## DisplayTypes/PointCloud
@@ -4041,20 +3970,20 @@ when it is published with support from
 [Youtube](https://www.youtube.com/watch?v=eqwrmt6vOzQ)
 
   -- ------------------------------ -- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- -------------------------------------------------- -- -------------------------------------------------------------- --
-                                       **Properties**                                                                                                                                                                                                                                                                                                                                                                          
-     **Name**                          **Description**                                                                                                                                                                                                                                                    **Valid Values**                                      **Default**                                                    
-     Selectable                        Whether or not this cloud is selectable using the selection tool.                                                                                                                                                                                                  True, False                                           True                                                           
-     Style                             The rendering style to use when drawing the points, listed in order of computational expense. There are currently 4 rendering styles, [which are explained in the Rendering Styles section](#renderingstyles)          Points, Billboards, Billboard Spheres, Boxes          Billboards                                                     
-     Channel                           Which channel(s) to use to color the points. This dropdown is dynamically populated based on the channels in the last cloud received. The individual channels are [explained in the Channels section](#channels).      Intensity, Color (RGB), Normal Sphere, Curvature      First option which has a corresponding channel in the cloud.   
-     Alpha                             The amount of transparency to apply to the points. Note that this does not work perfectly, and you may see some rendering strangeness if this is set to anything but 1                                                                                             \[0-1\]                                               1                                                              
-     Min Color                         For intensity channels, the color to assign to the minimum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (0, 0, 0)                                                      
-     Min Color                         For intensity channels, the color to assign to the maximum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (255, 255, 255)                                                
-     Billboard Size                    The size, in meters, to display the billboards (or boxes). This setting does not affect the *Points* rendering style                                                                                                                                               0.0001+                                               0.01                                                           
-     Autocompute Intensity Bounds      Whether or not to auto-compute the "Min Intensity" and "Max Intensity" properties                                                                                                                                                                              True, False                                           True                                                           
-     Min Intensity                     The minimum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[-inf, < Max Intensity\]\]                          0                                                              
-     Max Intensity                     The maximum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[> Min Intensity, inf\]\]                           4096                                                           
-     Decay Time                        The amount of time to keep a cloud/scan around before removing it. A value of 0 means to only display the most recent data.                                                                                                                                        0+                                                    0                                                              
-     Topic                             The topic to subscribe to                                                                                                                                                                                                                                          Any valid [Graph Resource Name](Names#Graph)          Empty String                                                   
+                                       **Properties**
+     **Name**                          **Description**                                                                                                                                                                                                                                                    **Valid Values**                                      **Default**
+     Selectable                        Whether or not this cloud is selectable using the selection tool.                                                                                                                                                                                                  True, False                                           True
+     Style                             The rendering style to use when drawing the points, listed in order of computational expense. There are currently 4 rendering styles, [which are explained in the Rendering Styles section](#renderingstyles)          Points, Billboards, Billboard Spheres, Boxes          Billboards
+     Channel                           Which channel(s) to use to color the points. This dropdown is dynamically populated based on the channels in the last cloud received. The individual channels are [explained in the Channels section](#channels).      Intensity, Color (RGB), Normal Sphere, Curvature      First option which has a corresponding channel in the cloud.
+     Alpha                             The amount of transparency to apply to the points. Note that this does not work perfectly, and you may see some rendering strangeness if this is set to anything but 1                                                                                             \[0-1\]                                               1
+     Min Color                         For intensity channels, the color to assign to the minimum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (0, 0, 0)
+     Min Color                         For intensity channels, the color to assign to the maximum value. [See the Intensity Channel section for more information.](#intensitychannel)                                                                         (\[0-255\], \[0-255\], \[0-255\])                     (255, 255, 255)
+     Billboard Size                    The size, in meters, to display the billboards (or boxes). This setting does not affect the *Points* rendering style                                                                                                                                               0.0001+                                               0.01
+     Autocompute Intensity Bounds      Whether or not to auto-compute the "Min Intensity" and "Max Intensity" properties                                                                                                                                                                              True, False                                           True
+     Min Intensity                     The minimum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[-inf, < Max Intensity\]\]                          0
+     Max Intensity                     The maximum value to use for intensity channel coloring. [See the Intensity Channel section for more information.](#intensitychannel)                                                                                  \[> Min Intensity, inf\]\]                           4096
+     Decay Time                        The amount of time to keep a cloud/scan around before removing it. A value of 0 means to only display the most recent data.                                                                                                                                        0+                                                    0
+     Topic                             The topic to subscribe to                                                                                                                                                                                                                                          Any valid [Graph Resource Name](Names#Graph)          Empty String
   -- ------------------------------ -- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- -------------------------------------------------- -- -------------------------------------------------------------- --
 
 <a id="renderingstyles"></a>
@@ -4062,10 +3991,10 @@ when it is published with support from
 ### Rendering Styles
 
   -- ------------------- -- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------ --
-     Points                 Points are a fixed size on-screen, currently 3 pixels by 3 pixels. This means you can often see more definition from far away, but as you get closer the density decreases.      ![Points](doc/Points.png)                        
-     Billboards             Billboards are camera-facing quads, that have real-world size.                                                                                                                   ![Billboards](doc/Billboards.png)                
-     Billboard Spheres      Similar to *Billboards*, but rendered such that they look like spheres, and provide some contrast so you can tell individual points apart if they are overlapping.               ![Billboard Spheres](doc/BillboardSpheres.png)   
-     Boxes                  Cubes in the world.                                                                                                                                                              ![Boxes](doc/Boxes.png)                          
+     Points                 Points are a fixed size on-screen, currently 3 pixels by 3 pixels. This means you can often see more definition from far away, but as you get closer the density decreases.      ![Points](doc/Points.png)
+     Billboards             Billboards are camera-facing quads, that have real-world size.                                                                                                                   ![Billboards](doc/Billboards.png)
+     Billboard Spheres      Similar to *Billboards*, but rendered such that they look like spheres, and provide some contrast so you can tell individual points apart if they are overlapping.               ![Billboard Spheres](doc/BillboardSpheres.png)
+     Boxes                  Cubes in the world.                                                                                                                                                              ![Boxes](doc/Boxes.png)
   -- ------------------- -- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ------------------------------------------------ --
 
 <a id="channels"></a>
@@ -4091,16 +4020,16 @@ The intensity channel uses 4 values to compute the final color of the
 point:
 
   -- --------------- -- ------- --
-     Min Intensity      min_i   
-     Max Intensity      max_i   
-     Min Color          min_c   
-     Max Color          max_c   
+     Min Intensity      min_i
+     Max Intensity      max_i
+     Min Color          min_c
+     Max Color          max_c
   -- --------------- -- ------- --
 
 For each point:
 
 - To compute the color value, we first compute a normalized intensity
-  value based on `min_i` and `max_i`: 
+  value based on `min_i` and `max_i`:
 
 ```
 norm_i = (i - min_i) / (max_i - min_i)
@@ -4108,7 +4037,7 @@ norm_i = (i - min_i) / (max_i - min_i)
 
 
 - Then to compute the color from that normalized intensity:
-  
+
 
 ```
 final_c = (norm_i * max_c) + ((1 - norm_i) * min_c)
@@ -4163,11 +4092,11 @@ first.
 [Youtube](https://www.youtube.com/watch?v=1um2Ghg-5ko)
 
   -- ---------- -- ------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                   **Properties**                                                                                                              
-     **Name**      **Description**                                            **Valid Values**                                  **Default**    
-     Color         The color of the line strip                                (\[0-255\], \[0-255\], \[0-255\])                 (25, 255, 0)   
-     Alpha         The amount of transparency to apply to the line strip      \[0-1\]                                           1              
-     Topic         The topic to subscribe to                                  Any valid [Graph Resource Name](Names#Graph)      Empty String   
+                   **Properties**
+     **Name**      **Description**                                            **Valid Values**                                  **Default**
+     Color         The color of the line strip                                (\[0-255\], \[0-255\], \[0-255\])                 (25, 255, 0)
+     Alpha         The amount of transparency to apply to the line strip      \[0-1\]                                           1
+     Topic         The topic to subscribe to                                  Any valid [Graph Resource Name](Names#Graph)      Empty String
   -- ---------- -- ------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ## DisplayTypes/Odometry
@@ -4181,13 +4110,13 @@ message over time, showing them as arrows.
 [Youtube](https://www.youtube.com/watch?v=LdO4BEKZMWE)
 
   -- -------------------- -- ---------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
-                             **Properties**                                                                                                                                                                                   
-     **Name**                **Description**                                                                                                                 **Valid Values**                                  **Default**    
-     Color                   The color of the arrows                                                                                                         (\[0-255\], \[0-255\], \[0-255\])                 (255, 25, 0)   
-     Topic                   The topic to subscribe to                                                                                                       Any valid [Graph Resource Name](Names#Graph)      Empty String   
-     Position Tolerance      The linear distance, in meters, by which the odometry must change to cause a new arrow to spawn                                 0.0001+                                           0.1            
-     Angle Tolerance         The angular distance by which the odometry must change to cause a new arrow to spawn                                            \[0.0001, 1\]\]                                   0.1            
-     Keep                    The number of arrows to keep before new arrows start causing old ones to disappear. 0 means an infinite number (dangerous)      0+                                                100            
+                             **Properties**
+     **Name**                **Description**                                                                                                                 **Valid Values**                                  **Default**
+     Color                   The color of the arrows                                                                                                         (\[0-255\], \[0-255\], \[0-255\])                 (255, 25, 0)
+     Topic                   The topic to subscribe to                                                                                                       Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Position Tolerance      The linear distance, in meters, by which the odometry must change to cause a new arrow to spawn                                 0.0001+                                           0.1
+     Angle Tolerance         The angular distance by which the odometry must change to cause a new arrow to spawn                                            \[0.0001, 1\]\]                                   0.1
+     Keep                    The number of arrows to keep before new arrows start causing old ones to disappear. 0 means an infinite number (dangerous)      0+                                                100
   -- -------------------- -- ---------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- -------------- --
 
 ## DisplayTypes/Range
@@ -4206,12 +4135,12 @@ Range display properties, set "Buffer Length" to the number of range
 sensors on your robot.
 
   -- --------------- -- ------------------------------------------------------------------------------------------------------------------- -- ------------------ -- ------------- --
-                        **Properties**                                                                                                                                             
-     **Name**           **Description**                                                                                                        **Valid Values**      **Default**   
-     Topic              The topic on which to listen for Range messages.                                                                                                           
-     Color              The color of the range cones                                                                                                                               
-     Alpha              Opacity of the range cones, 0 is transparent, 1 is opaque.                                                             0-1                   0.5           
-     Buffer Length      The number of range measurements to show on this topic. Only the most recent (Buffer Length) cones will be shown.      1+                    1             
+                        **Properties**
+     **Name**           **Description**                                                                                                        **Valid Values**      **Default**
+     Topic              The topic on which to listen for Range messages.
+     Color              The color of the range cones
+     Alpha              Opacity of the range cones, 0 is transparent, 1 is opaque.                                                             0-1                   0.5
+     Buffer Length      The number of range measurements to show on this topic. Only the most recent (Buffer Length) cones will be shown.      1+                    1
   -- --------------- -- ------------------------------------------------------------------------------------------------------------------- -- ------------------ -- ------------- --
 
 ## DisplayTypes/RobotModel
@@ -4225,17 +4154,17 @@ to the [tf](https://index.ros.org/p/tf) transform tree.
 [Youtube](https://www.youtube.com/watch?v=fgVjUKUXO-8)
 
   -- ------------------- -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ------------------- --
-                            **Properties**                                                                                                                                                                                                                                                              
-     **Name**               **Description**                                                                                                                                                                                       **Valid Values**                                  **Default**         
-     Visual Enabled         Enables drawing the [visual](https://index.ros.org/p/urdf) representation of the robot                                                                                                                True, False                                       True                
-     Collision Enabled      Enables drawing the [collision](https://index.ros.org/p/urdf) representation of the robot                                                                                                             True, False                                       False               
-     Update Rate            The rate at which to update the pose of each link, in seconds. Setting this to a small value will have performance implications                                                                       0.01+                                             0.1                 
-     Alpha                  The amount of transparency to apply to the links                                                                                                                                                      \[0-1\]                                           1                   
-     Robot Description      The [parameter](Parameter Server) to retrieve the [urdf](https://index.ros.org/p/urdf) from. Uses `searchParam()` to search up the [parameter](Parameter Server) tree for the value specified.      Any valid [Graph Resource Name](Names#Graph)      robot_description   
-     TF Prefix              New in cturtle. Sets the TF prefix to prepend to the link names loaded from the urdf                                                                                                                  Any valid tf prefix                               empty               
-                            **Per-link Properties**                                                                                                                                                                                                                                                     
-     Show Trail             Draws a trail behind the link. The trail originates from the origin of the link.                                                                                                                      True, False                                       False               
-     Show Axes              Draws axes at the origin of the link.                                                                                                                                                                 True, False                                       False               
+                            **Properties**
+     **Name**               **Description**                                                                                                                                                                                       **Valid Values**                                  **Default**
+     Visual Enabled         Enables drawing the [visual](https://index.ros.org/p/urdf) representation of the robot                                                                                                                True, False                                       True
+     Collision Enabled      Enables drawing the [collision](https://index.ros.org/p/urdf) representation of the robot                                                                                                             True, False                                       False
+     Update Rate            The rate at which to update the pose of each link, in seconds. Setting this to a small value will have performance implications                                                                       0.01+                                             0.1
+     Alpha                  The amount of transparency to apply to the links                                                                                                                                                      \[0-1\]                                           1
+     Robot Description      The [parameter](Parameter Server) to retrieve the [urdf](https://index.ros.org/p/urdf) from. Uses `searchParam()` to search up the [parameter](Parameter Server) tree for the value specified.      Any valid [Graph Resource Name](Names#Graph)      robot_description
+     TF Prefix              New in cturtle. Sets the TF prefix to prepend to the link names loaded from the urdf                                                                                                                  Any valid tf prefix                               empty
+                            **Per-link Properties**
+     Show Trail             Draws a trail behind the link. The trail originates from the origin of the link.                                                                                                                      True, False                                       False
+     Show Axes              Draws axes at the origin of the link.                                                                                                                                                                 True, False                                       False
   -- ------------------- -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ------------------- --
 
 ### URDF
@@ -4271,17 +4200,17 @@ indicated in green, and the Z axis is indicated in blue.
 [Youtube](https://www.youtube.com/watch?v=dQyIpsMUQSw)
 
   -- ------------- -- --------------------------------------------------------------------- -- ------------------ -- ---------------------------- --
-                      **Properties**                                                                                                              
-     **Name**         **Description**                                                          **Valid Values**      **Default**                  
-     Show Names       Toggles whether or not to display the frame names                        True, False           True                         
-     Show Axes        Toggles whether or not to display the frame axes                         True, False           True                         
-     Show Arrows      Toggles whether or not to display arrows from child to parent            True, False           True                         
-     All Enabled      Toggles whether all the frames should be shown                           True, False           True                         
-                      **Per-Frame Properties**                                                                                                    
-     Enabled          Toggle whether to show this frame                                        True, False           (value of "All Enabled")   
-     Parent           Shows the name of this frame's parent                                                                                      
-     Position         Shows the position of the frame, in the fixed frame's reference                                                            
-     Orientation      Shows the orientation of the frame, in the fixed frame's reference                                                         
+                      **Properties**
+     **Name**         **Description**                                                          **Valid Values**      **Default**
+     Show Names       Toggles whether or not to display the frame names                        True, False           True
+     Show Axes        Toggles whether or not to display the frame axes                         True, False           True
+     Show Arrows      Toggles whether or not to display arrows from child to parent            True, False           True
+     All Enabled      Toggles whether all the frames should be shown                           True, False           True
+                      **Per-Frame Properties**
+     Enabled          Toggle whether to show this frame                                        True, False           (value of "All Enabled")
+     Parent           Shows the name of this frame's parent
+     Position         Shows the position of the frame, in the fixed frame's reference
+     Orientation      Shows the orientation of the frame, in the fixed frame's reference
   -- ------------- -- --------------------------------------------------------------------- -- ------------------ -- ---------------------------- --
 
 ## DisplayTypes/Wrench
@@ -4293,14 +4222,14 @@ The **Wrench** display shows a
 message as an arrow for force and arrow plus circles for torque.
 
   -- -------------- -- ------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ---------------- --
-                       **Properties**                                                                                                                                                    
-     **Name**          **Description**                                                                                **Valid Values**                                  **Default**      
-     Topic             The topic to subscribe to                                                                      Any valid [Graph Resource Name](Names#Graph)      Empty String     
-     Force Color       The color of the force arrow                                                                   (\[0-255\], \[0-255\], \[0-255\])                 (204, 51, 51)    
-     Torque Color      The color of the torque arrow                                                                  (\[0-255\], \[0-255\], \[0-255\])                 (204, 204, 51)   
-     Alpha             The opacity of the arrows. Can be anything between 1 and 0: 1 is opaque, 0 is transparent      \[0-1\]                                           1                
-     Arrow Scale       Scale of arrows                                                                                0.0001+                                           1                
-     Arrow Width       The width of arrows, in meters                                                                 0.0001+                                           1                
+                       **Properties**
+     **Name**          **Description**                                                                                **Valid Values**                                  **Default**
+     Topic             The topic to subscribe to                                                                      Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Force Color       The color of the force arrow                                                                   (\[0-255\], \[0-255\], \[0-255\])                 (204, 51, 51)
+     Torque Color      The color of the torque arrow                                                                  (\[0-255\], \[0-255\], \[0-255\])                 (204, 204, 51)
+     Alpha             The opacity of the arrows. Can be anything between 1 and 0: 1 is opaque, 0 is transparent      \[0-1\]                                           1
+     Arrow Scale       Scale of arrows                                                                                0.0001+                                           1
+     Arrow Width       The width of arrows, in meters                                                                 0.0001+                                           1
   -- -------------- -- ------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ---------------- --
 
 ## DisplayTypes/Twist
@@ -4312,12 +4241,12 @@ components. Please refer to similar
 [Wrench](#displaytypeswrench).
 
   -- --------------- -- ------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ---------------- --
-                        **Properties**                                                                                                                                                    
-     **Name**           **Description**                                                                                **Valid Values**                                  **Default**      
-     Topic              The topic to subscribe to                                                                      Any valid [Graph Resource Name](Names#Graph)      Empty String     
-     Linear Color       The color of the linear arrow                                                                  (\[0-255\], \[0-255\], \[0-255\])                 (204, 51, 51)    
-     Angular Color      The color of the angular arrow                                                                 (\[0-255\], \[0-255\], \[0-255\])                 (204, 204, 51)   
-     Alpha              The opacity of the arrows. Can be anything between 1 and 0: 1 is opaque, 0 is transparent      \[0-1\]                                           1                
-     Arrow Scale        Scale of arrows                                                                                0.0001+                                           1                
-     Arrow Width        The width of arrows, in meters                                                                 0.0001+                                           1                
+                        **Properties**
+     **Name**           **Description**                                                                                **Valid Values**                                  **Default**
+     Topic              The topic to subscribe to                                                                      Any valid [Graph Resource Name](Names#Graph)      Empty String
+     Linear Color       The color of the linear arrow                                                                  (\[0-255\], \[0-255\], \[0-255\])                 (204, 51, 51)
+     Angular Color      The color of the angular arrow                                                                 (\[0-255\], \[0-255\], \[0-255\])                 (204, 204, 51)
+     Alpha              The opacity of the arrows. Can be anything between 1 and 0: 1 is opaque, 0 is transparent      \[0-1\]                                           1
+     Arrow Scale        Scale of arrows                                                                                0.0001+                                           1
+     Arrow Width        The width of arrows, in meters                                                                 0.0001+                                           1
   -- --------------- -- ------------------------------------------------------------------------------------------- -- ---------------------------------------------- -- ---------------- --
